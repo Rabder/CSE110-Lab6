@@ -2,12 +2,15 @@ package edu.ucsd.maprouter;
 
 import java.util.Random;
 
-public class GoogleMapsClient {
+public class GoogleMapsClient implements IMapsClient{
 
+
+    // aims to replicate an API call, returns a random number between 5 and 20 mins
     public double getMinutesEstimate(String start, String end) {
         Random random = new Random();
         double min = 5.0;
         double max = 20.0;
+
         try {
             // Simulating Network Latency
             System.out.println("[SDK] Querying Google Maps API for route...");

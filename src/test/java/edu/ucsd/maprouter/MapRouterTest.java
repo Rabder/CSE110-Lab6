@@ -11,10 +11,15 @@ public class MapRouterTest {
     /**
      * Test for calculateTravelTime method in MapRouter class.
      */
+
+    // checks if calculateTravelTime is 12.5 minutes, but method returns random numbers
+    // test will pass fail randomly
     @Test
     void testCalculateTravelTime() {
 
-        MapRouter router = new MapRouter();
+        MockMapsClient mockMap = new MockMapsClient(12.5);
+
+        MapRouter router = new MapRouter(mockMap);
 
         double result = router.calculateTravelTime("UCSD", "Airport");
 
@@ -28,11 +33,15 @@ public class MapRouterTest {
     @Test
     void testDifferentTravelTime() {
 
-        MapRouter router = new MapRouter();
+        MockMapsClient mockMap = new MockMapsClient(12.5);
+
+        MapRouter router = new MapRouter(mockMap);
 
         double result = router.calculateTravelTime("UCSD", "Airport");
 
         assertEquals(12.5, result, "The travel time should be 12.5");
+
+        mockMap.setMinutes(20);
 
         result = router.calculateTravelTime("UCSD", "Airport");
 
